@@ -1,0 +1,160 @@
+SPIDER CASE STUDY REPORT
+================================================================================
+
+NT+None  ->  NT+Outlines
+--------------------------------------------------------------------------------
+Regression cases (base valid, comparison invalid): 51
+Improvement cases (base syntax-invalid, comparison valid): 0
+Regression breakdown by comparison error category:
+  syntax_error: 23
+  empty_output: 13
+  schema_error: 12
+  overgeneration: 3
+
+Top 3 regression examples
+  instance_id: spider_test_000048
+  question: WHat are the first and last names, and middle initials of all customers who did not make any orders?
+  base_sql (NT+None): SELECT Customers.customer_first_name, Customers.customer_middle_initial FROM Customers WHERE Customers.customer_id NOT IN (SELECT Customers.customer_id FROM Orders JOIN Order_Items ON Orders.order_id = Order_Items.order_ ...
+  comp_sql (NT+Outlines): 
+  comp_error_category: empty_output
+  comp_error_message: 
+
+  instance_id: spider_test_000351
+  question: In which years did both buildings with more than 20 stories and buildings with less than 15 stories were completed?
+  base_sql (NT+None): SELECT Completed_Year FROM building WHERE Number_of_Stories > 20 AND Building_ID IN (SELECT Building_ID FROM building WHERE Number_of_Stories < 15)
+  comp_sql (NT+Outlines): 
+  comp_error_category: empty_output
+  comp_error_message: 
+
+  instance_id: spider_test_000470
+  question: How are all the achievements described? List the achievement detail and the type description.
+  base_sql (NT+None): SELECT achievement_type_description, achievement_details FROM Ref_Achievement_Type JOIN Achievements ON Achievements.achievement_type_code = Ref_Achievement_Type.achievement_type_code
+  comp_sql (NT+Outlines): 
+  comp_error_category: empty_output
+  comp_error_message: 
+
+Top 3 improvement examples
+
+NT+None  ->  NT+XGrammar
+--------------------------------------------------------------------------------
+Regression cases (base valid, comparison invalid): 64
+Improvement cases (base syntax-invalid, comparison valid): 0
+Regression breakdown by comparison error category:
+  schema_error: 35
+  syntax_error: 21
+  overgeneration: 7
+  empty_output: 1
+
+Top 3 regression examples
+  instance_id: spider_test_000859
+  question: What is the name and id of every sailor who reserved one or more boats?
+  base_sql (NT+None): SELECT Sailors.name, Sailors.sid FROM Sailors JOIN Reserves ON Reserves.sid = Sailors.sid
+  comp_sql (NT+XGrammar): 
+  comp_error_category: empty_output
+  comp_error_message: 
+
+  instance_id: spider_test_000048
+  question: WHat are the first and last names, and middle initials of all customers who did not make any orders?
+  base_sql (NT+None): SELECT Customers.customer_first_name, Customers.customer_middle_initial FROM Customers WHERE Customers.customer_id NOT IN (SELECT Customers.customer_id FROM Orders JOIN Order_Items ON Orders.order_id = Order_Items.order_ ...
+  comp_sql (NT+XGrammar): SELECT customer_first_name FROM Customers WHERE customer_last_name IS NULL AND AND customer_middle_initial IS NULL AND AND customer_id NOT IN SELECT ORDER BY customer_id ASC
+  comp_error_category: overgeneration
+  comp_error_message: near "AND": syntax error
+
+  instance_id: spider_test_000459
+  question: What are the biographical data and the date of transcript issuance of each student?
+  base_sql (NT+None): SELECT bio_data, date_of_transcript FROM Students JOIN Transcripts ON Transcripts.student_id = Students.student_id
+  comp_sql (NT+XGrammar): SELECT bio_data FROM Students JOIN Transcripts ON transcript_id = transcript_id WHERE transcript_details IS NOT NULL AND OR date_of_transcript IS NOT NULL AND OR date_of_transcript IS NOT NULL AND OR date_of_transcript I ...
+  comp_error_category: overgeneration
+  comp_error_message: near "OR": syntax error
+
+Top 3 improvement examples
+
+T+None  ->  T+Outlines
+--------------------------------------------------------------------------------
+Regression cases (base valid, comparison invalid): 64
+Improvement cases (base syntax-invalid, comparison valid): 3
+Regression breakdown by comparison error category:
+  schema_error: 20
+  empty_output: 16
+  overgeneration: 16
+  syntax_error: 11
+  other_runtime_error: 1
+
+Top 3 regression examples
+  instance_id: spider_test_000014
+  question: From which countries are players who make more than 1200000 from?
+  base_sql (T+None): SELECT Player.Country FROM Player WHERE Player.Earnings > 1200000
+  comp_sql (T+Outlines): 
+  comp_error_category: empty_output
+  comp_error_message: 
+
+  instance_id: spider_test_000109
+  question: List the order date of the orders who are placed by customers with at least 2 payment methods.
+  base_sql (T+None): SELECT Orders.date_order_placed FROM Orders JOIN Customer_Payment_Methods ON Orders.customer_id = Customer_Payment_Methods.customer_id GROUP BY Orders.customer_id HAVING COUNT(Customer_Payment_Methods.payment_method_code ...
+  comp_sql (T+Outlines): 
+  comp_error_category: empty_output
+  comp_error_message: 
+
+  instance_id: spider_test_000384
+  question: Find all the details of the customers who have been involved in an interaction with status `` Stuck '' and service and channel detail `` bad '' .
+  base_sql (T+None): SELECT Customers.Customer_Details FROM Customer_Interactions JOIN Customers ON Customer_Interactions.Customer_ID = Customers.Customer_ID WHERE Customer_Interactions.Status_Code LIKE '%Stuck%' AND Customer_Interactions.Se ...
+  comp_sql (T+Outlines): 
+  comp_error_category: empty_output
+  comp_error_message: 
+
+Top 3 improvement examples
+  instance_id: spider_test_000351
+  question: In which years did both buildings with more than 20 stories and buildings with less than 15 stories were completed?
+  base_sql (T+None): selecting the Completed_Year from building where Number_of_Stories is in (20, 15). But that would be the years where either condition is true. Alternatively, maybe the correct approach is to use a subquery. For example,  ...
+  base_error_category: syntax_error
+  base_error_message: near "selecting": syntax error
+  comp_sql (T+Outlines): SELECT Completed_Year FROM building JOIN region ON building.Region_ID = region.Region_ID WHERE building.Number_of_Stories > 20 AND building.Number_of_Stories < 15
+
+  instance_id: spider_test_001203
+  question: What is the title and location of the oldest painting ?
+  base_sql (T+None): SELECT title, location FROM Paintings ORDER BY year DESC. But the user's schema includes the Sculptures table. So, perhaps the correct query is to join the Sculptures and Paintings tables on their foreign keys. Wait, the ...
+  base_error_category: syntax_error
+  base_error_message: near ".": syntax error
+  comp_sql (T+Outlines): SELECT title AS title_title FROM Paintings ORDER BY year DESC LIMIT 1
+
+  instance_id: spider_test_001277
+  question: Which locations have paintings created before 1885 or after 1930?
+  base_sql (T+None): select the location from Paintings where the year is either before
+  base_error_category: syntax_error
+  base_error_message: near "year": syntax error
+  comp_sql (T+Outlines): SELECT location FROM Paintings WHERE year < 1885 OR year > 1930
+
+
+T+None  ->  T+XGrammar
+--------------------------------------------------------------------------------
+Regression cases (base valid, comparison invalid): 60
+Improvement cases (base syntax-invalid, comparison valid): 0
+Regression breakdown by comparison error category:
+  schema_error: 34
+  syntax_error: 20
+  overgeneration: 5
+  other_runtime_error: 1
+
+Top 3 regression examples
+  instance_id: spider_test_000048
+  question: WHat are the first and last names, and middle initials of all customers who did not make any orders?
+  base_sql (T+None): SELECT Customers.customer_first_name, Customers.customer_last_name, Customers.customer_middle_initial FROM Customers LEFT JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.customer_id IS NULL
+  comp_sql (T+XGrammar): SELECT customer_first_name FROM Customers WHERE customer_id NOT IN SELECT ORDER BY customer_id LIMIT 100000
+  comp_error_category: overgeneration
+  comp_error_message: near "SELECT": syntax error
+
+  instance_id: spider_test_000414
+  question: Show the type of powertrain with at least two vehicles, and the average annual fuel cost for vehicles in each such type.
+  base_sql (T+None): SELECT Type_of_powertrain, AVG(Annual_fuel_cost) AS average_fuel_cost FROM Vehicles JOIN Renting_history ON Vehicles.id = Renting_history.vehicles_id GROUP BY Type_of_powertrain HAVING COUNT(*) >= 2
+  comp_sql (T+XGrammar): SELECT Type_of_powertrain FROM Vehicles JOIN Renting_history ON vehicles_id = renting_history.vehicles_id WHERE vehicles_id IN SELECT AND Type_of_powertrain IS NOT NULL GROUPING ORDER BY Type_of_powertrain ASC LIMIT 1000 ...
+  comp_error_category: overgeneration
+  comp_error_message: near "SELECT": syntax error
+
+  instance_id: spider_test_000572
+  question: What is the average sale price of books written by George Orwell?
+  base_sql (T+None): SELECT AVG(Book.SalePrice) FROM Book JOIN Author ON Book.Author = Author.idAuthor WHERE Author.Name = 'George Orwell'
+  comp_sql (T+XGrammar): SELECT AVG(Title) FROM Books_Order JOIN Author_Book ON Author IS NULL WHEREAuthor.Name WHERE Author IS NULL AND AND Author IS NULL AND AND Author IS NULL AND AND Author IS NULL AND ORDER BY Author DESC LIMIT 100000
+  comp_error_category: overgeneration
+  comp_error_message: near "WHEREAuthor": syntax error
+
+Top 3 improvement examples
