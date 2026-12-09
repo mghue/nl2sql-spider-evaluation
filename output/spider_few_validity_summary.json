@@ -1,0 +1,572 @@
+[
+  {
+    "file": "result_spider_non-thinking_few_none.json",
+    "total": 150,
+    "valid_sql_count": 116,
+    "valid_sql_rate": 77.33,
+    "syntax_invalid_count": 1,
+    "syntax_invalid_rate": 0.67,
+    "invalid_breakdown": {
+      "schema_error": 32,
+      "other_runtime_error": 1,
+      "empty_output": 1
+    },
+    "invalid_family_breakdown": {
+      "schema_invalid": 32,
+      "other_invalid": 1,
+      "syntax_invalid": 1
+    },
+    "example_cases": {
+      "schema_error": [
+        {
+          "instance_id": "spider_test_001127",
+          "question": "Count the number of different plane names across all pilots.",
+          "predicted_sql": "SELECT COUNT(DISTINCT plane_name) FROM Hangar JOIN PilotSkills ON Hangar.plane_name = PilotSkills.plane_name",
+          "error_message": "ambiguous column name: plane_name"
+        },
+        {
+          "instance_id": "spider_test_000572",
+          "question": "What is the average sale price of books written by George Orwell?",
+          "predicted_sql": "SELECT AVG(SalePrice) FROM Books WHERE Author = 'George Orwell'",
+          "error_message": "no such table: Books"
+        },
+        {
+          "instance_id": "spider_test_001729",
+          "question": "What are the codes of boxes for which the value is greater than the value of any box that contains Rocks?",
+          "predicted_sql": "SELECT Boxes.Code FROM Boxes WHERE Boxes.Value > (SELECT Boxes.Value FROM Boxes WHERE Boxes.Contents = 'Rocks' AND Boxes.Warehouse = Warehouses.Code)",
+          "error_message": "no such column: Warehouses.Code"
+        }
+      ],
+      "other_runtime_error": [
+        {
+          "instance_id": "spider_test_000109",
+          "question": "List the order date of the orders who are placed by customers with at least 2 payment methods.",
+          "predicted_sql": "SELECT Orders.date_order_placed FROM Orders JOIN Customer_Payment_Methods ON Orders.customer_id = Customer_Payment_Methods.customer_id WHERE COUNT(Customer_Payment_Methods.payment_method_code) >= 2 GROUP BY Orders.customer_id",
+          "error_message": "misuse of aggregate: COUNT()"
+        }
+      ],
+      "empty_output": [
+        {
+          "instance_id": "spider_test_000516",
+          "question": "List all the author names.",
+          "predicted_sql": "",
+          "error_message": null
+        }
+      ]
+    }
+  },
+  {
+    "file": "result_spider_non-thinking_few_outlines.json",
+    "total": 150,
+    "valid_sql_count": 71,
+    "valid_sql_rate": 47.33,
+    "syntax_invalid_count": 54,
+    "syntax_invalid_rate": 36.0,
+    "invalid_breakdown": {
+      "syntax_error": 27,
+      "schema_error": 25,
+      "empty_output": 20,
+      "overgeneration": 7
+    },
+    "invalid_family_breakdown": {
+      "syntax_invalid": 54,
+      "schema_invalid": 25
+    },
+    "example_cases": {
+      "syntax_error": [
+        {
+          "instance_id": "spider_test_000457",
+          "question": "What are the address details and biographical information of each student?",
+          "predicted_sql": "SELECT !",
+          "error_message": "unrecognized token: \"!\""
+        },
+        {
+          "instance_id": "spider_test_000420",
+          "question": "What is the average age for customers with a membership credit above the average?",
+          "predicted_sql": "SELECT AVG(age) FROM Customers WHERE membership_credit > (SELECT.avg(age)FROMCustomers)",
+          "error_message": "near \".\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000953",
+          "question": "Which store has the headphones in stock? Give me the store name and the total quantity.",
+          "predicted_sql": "SELECT store.Name AS Store_Name FROM store JOIN stock ON store.Store_ID = stock.Store_ID WHERE stock.Headphone_ID IS NOT NULL AND stock Quantity IS NOT NULL ORDER BY stock Quantity DESC LIMIT 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "error_message": "near \"Quantity\": syntax error"
+        }
+      ],
+      "schema_error": [
+        {
+          "instance_id": "spider_test_001127",
+          "question": "Count the number of different plane names across all pilots.",
+          "predicted_sql": "SELECT COUNT(DISTINCT plane_name) FROM Hangar JOIN PilotSkills ON Hangar.plane_name = PilotSkills.plane_name",
+          "error_message": "ambiguous column name: plane_name"
+        },
+        {
+          "instance_id": "spider_test_001729",
+          "question": "What are the codes of boxes for which the value is greater than the value of any box that contains Rocks?",
+          "predicted_sql": "SELECT Boxes.Code FROM Boxes WHERE Boxes.Value > (SELECTBoxes.Value)",
+          "error_message": "no such column: SELECTBoxes.Value"
+        },
+        {
+          "instance_id": "spider_test_000131",
+          "question": "Find the number of channels that do not run any program.",
+          "predicted_sql": "SELECT COUNT(DISTINCT channel_name) FROM channel WHERE channel_name NOT IN (SELECTTitleFROMprogram)",
+          "error_message": "no such column: channel_name"
+        }
+      ],
+      "empty_output": [
+        {
+          "instance_id": "spider_test_001394",
+          "question": "What are the names of languages that are not the official language of any country?",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_001482",
+          "question": "How many cyclists did not purchase any bike after year 2015?",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_000414",
+          "question": "Show the type of powertrain with at least two vehicles, and the average annual fuel cost for vehicles in each such type.",
+          "predicted_sql": "",
+          "error_message": null
+        }
+      ],
+      "overgeneration": [
+        {
+          "instance_id": "spider_test_000178",
+          "question": "What are the models which have not been driven by any drivers?",
+          "predicted_sql": "SELECT Model FROM vehicle_driver JOIN driver ON vehicle_driverDriver_ID IN SELECT driverDriver_ID FROM driver WHERE Citizenship = 'Unknown'",
+          "error_message": "near \"SELECT\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000512",
+          "question": "List the start time and the end time of the students' addresses for the students who have 2 transcripts.",
+          "predicted_sql": "SELECT date_to AS start_time AND date_from AS end_time FROM Students_Addresses WHERE student_id IN SELECT student_id FROM Transcripts JOIN Students ON Transcripts.student_id = Students.student_id WHERE Transcripts.transcript_details LIKE '%2%'",
+          "error_message": "near \"AND\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000230",
+          "question": "Show the types of questions that have at least three questions.",
+          "predicted_sql": "SELECT Question_Text FROM Questions_in_Exams JOIN Questions ON Questions_in_Exams Question_ID IN SELECT Question_ID FROM Questions GROUP BY Question_ID HAVING COUNT Question_ID 3 AND Question_Text IS NOT NULL ORDER BY Question_Text ASC LIMIT 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "error_message": "near \"Question_ID\": syntax error"
+        }
+      ]
+    }
+  },
+  {
+    "file": "result_spider_non-thinking_few_xgrammar.json",
+    "total": 150,
+    "valid_sql_count": 55,
+    "valid_sql_rate": 36.67,
+    "syntax_invalid_count": 41,
+    "syntax_invalid_rate": 27.33,
+    "invalid_breakdown": {
+      "schema_error": 54,
+      "syntax_error": 30,
+      "overgeneration": 10,
+      "empty_output": 1
+    },
+    "invalid_family_breakdown": {
+      "schema_invalid": 54,
+      "syntax_invalid": 41
+    },
+    "example_cases": {
+      "schema_error": [
+        {
+          "instance_id": "spider_test_001127",
+          "question": "Count the number of different plane names across all pilots.",
+          "predicted_sql": "SELECT COUNT(*) FROM PilotSkills JOIN Hangar ON pilot_name = plane_name",
+          "error_message": "ambiguous column name: plane_name"
+        },
+        {
+          "instance_id": "spider_test_000572",
+          "question": "What is the average sale price of books written by George Orwell?",
+          "predicted_sql": "SELECT AVG(SalePrice) FROM Books_Order JOIN Author_Book ON Author = Author_Book.ISBN WHERE Author = 'George Orwell'",
+          "error_message": "no such column: SalePrice"
+        },
+        {
+          "instance_id": "spider_test_000420",
+          "question": "What is the average age for customers with a membership credit above the average?",
+          "predicted_sql": "SELECT AVG(age) FROM Customers WHERE membership_credit > AVG_MEMBERSHIP_CREDIT",
+          "error_message": "no such column: AVG_MEMBERSHIP_CREDIT"
+        }
+      ],
+      "syntax_error": [
+        {
+          "instance_id": "spider_test_001729",
+          "question": "What are the codes of boxes for which the value is greater than the value of any box that contains Rocks?",
+          "predicted_sql": "SELECT Warehouse FROM Boxes WHERE Value > VALUES LIMIT 100000",
+          "error_message": "near \"VALUES\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000131",
+          "question": "Find the number of channels that do not run any program.",
+          "predicted_sql": "SELECT COUNT(*) FROM program WHERE Program_ID IS NULL ANDDirector_IDISNULL AND Channel_ID IS NULL ANDProgram_IDISNULL AND Director_ID IS NULL ANDChannel_IDISNULL",
+          "error_message": "near \"ANDDirector_IDISNULL\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000123",
+          "question": "How many channels have the word 'bbc' in their internet link?",
+          "predicted_sql": "SELECT COUNT(*) FROM program WHERE Internet LIKE \"%bbc%”",
+          "error_message": "unrecognized token: \"\"%bbc%”\""
+        }
+      ],
+      "overgeneration": [
+        {
+          "instance_id": "spider_test_002070",
+          "question": "Show agency ids and details with at least 2 clients.",
+          "predicted_sql": "SELECT agency_id FROM Agencies JOIN Clients ON agency_id = Clients.agency_id WHERE client_id IN SELECT AND client_details IS NOT NULL GROUPING ORDER BY agency_id ASC",
+          "error_message": "near \"SELECT\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_001394",
+          "question": "What are the names of languages that are not the official language of any country?",
+          "predicted_sql": "SELECT name FROM languages WHERE id NOT IN SELECT AND country_id IS NULL FROM AND country_id IS NULL FROM AND country_id IS NULL FROM ORDER BY id ASC",
+          "error_message": "near \"SELECT\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000512",
+          "question": "List the start time and the end time of the students' addresses for the students who have 2 transcripts.",
+          "predicted_sql": "SELECT date_to FROM Students_Addresses WHERE date_from <= date_to AND date_to IS NOT NULL AND OR date_to IS NOT NULL AND OR date_to IS NOT NULL AND ORDER BY date_to",
+          "error_message": "near \"OR\": syntax error"
+        }
+      ],
+      "empty_output": [
+        {
+          "instance_id": "spider_test_000859",
+          "question": "What is the name and id of every sailor who reserved one or more boats?",
+          "predicted_sql": "",
+          "error_message": null
+        }
+      ]
+    }
+  },
+  {
+    "file": "result_spider_thinking_few_none.json",
+    "total": 150,
+    "valid_sql_count": 106,
+    "valid_sql_rate": 70.67,
+    "syntax_invalid_count": 15,
+    "syntax_invalid_rate": 10.0,
+    "invalid_breakdown": {
+      "schema_error": 29,
+      "overgeneration": 4,
+      "empty_output": 6,
+      "syntax_error": 5
+    },
+    "invalid_family_breakdown": {
+      "schema_invalid": 29,
+      "syntax_invalid": 15
+    },
+    "example_cases": {
+      "schema_error": [
+        {
+          "instance_id": "spider_test_001127",
+          "question": "Count the number of different plane names across all pilots.",
+          "predicted_sql": "SELECT COUNT(DISTINCT plane_name) FROM PilotSkills JOIN Hangar ON PilotSkills.plane_name = Hangar.plane_name",
+          "error_message": "ambiguous column name: plane_name"
+        },
+        {
+          "instance_id": "spider_test_002070",
+          "question": "Show agency ids and details with at least 2 clients.",
+          "predicted_sql": "SELECT Agencies.agency_id, Agencies.agency_details FROM Agencies JOIN Clients ON Agencies.agency_id = Clients.agency_id WHERE Clients.count >= 2",
+          "error_message": "no such column: Clients.count"
+        },
+        {
+          "instance_id": "spider_test_000903",
+          "question": "What are the rating and average age for sailors who reserved red boats for each rating?",
+          "predicted_sql": "SELECT Sailors.rating, Sailors.age FROM Sailors JOIN Reserves ON Reserves.sid = Sailors.sid WHERE Reserves.bid = Boats.bid AND Boats.color = 'red' GROUP BY Sailors.rating",
+          "error_message": "no such column: Boats.bid"
+        }
+      ],
+      "overgeneration": [
+        {
+          "instance_id": "spider_test_000420",
+          "question": "What is the average age for customers with a membership credit above the average?",
+          "predicted_sql": "select customers where membership_credit > that average. But the question is about the average age. Wait, no, the question is about the average age for customers with membership credit above the average. So the average age is calculated from the Customers table, but the membership credit is in the Discount table. So perhaps the average age is calculated from the Customers table, but the membership credit is in the Discount table. So the question is a bit confusing. Wait, the original question is: \"What is the average age for customers with a membership credit above the average?\" So the average age is calculated from the Customers table, but the membership credit is in the Discount table. So how to link them? Wait, perhaps the membership credit is in the Discount table, and the customer's age is in the Customers table. So the average age is calculated from the Customers table. But the membership credit is in the Discount table. So the question is a bit confusing. Wait, maybe the user made a mistake in the question. Let me check again. The user's question is: \"What is the average age for customers with a membership credit above the average?\" So the average age is calculated from the Customers table, but the membership credit is in the Discount table. So how to get that? Wait, perhaps the membership credit is in the Discount table, and the customer's age is in the Customers table. So the average age is calculated from the Customers table. But the membership credit is in the Discount table. So the question is a bit confusing. Maybe the user intended to ask for the average membership credit, but wrote \"average age\". But that's not possible. Alternatively, maybe the question is asking for the average age of customers who have a membership credit higher than the average of the membership credit. But that would be the same as the average membership credit. So perhaps the user made a mistake in the question. But given the schema,",
+          "error_message": "near \"average\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000419",
+          "question": "What is the name and age of the customer with the most membership credit?",
+          "predicted_sql": "select the name and age from the Customers table, joining with Renting_history and Discount. But perhaps there's a more efficient way. For example, maybe the discount credit is already in the Customers table. But according to the schema, the Discount table has membership_credit, which is a number. So the correct SQL query would be as above. But let me check again. The schema has Customers with id, name, age, membership_credit. Discount has id, name, membership_credit. Renting_history has customer_id, discount_id, vehicles_id. So the customer's membership credit is stored in the Customers table. But the discount credit is stored in the Discount table. But how do we get the discount credit from the Renting_history? Because each renting history entry has a discount_id, which links to Discount.id. So each entry in Renting_history corresponds to a discount. But",
+          "error_message": "near \"and\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000373",
+          "question": "Which customers used the least commonly-used service ? Give me the distinct customer details .",
+          "predicted_sql": "select that column for each customer in the group. However, the question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the answer expects that each customer's details are included, even if they are multiple. But the example in the previous question included multiple customers. So maybe the answer is to get all customers with their details, even if they are multiple. But the user's question says \"distinct customer details\", which could mean that each customer is listed once. But perhaps the correct approach is to get all customers with their details, even if they are multiple. However, the example in the previous question included multiple customers. So perhaps the answer is to get all customers with their details, even if they are multiple. But the user's question says \"distinct customer details\", which might imply that each customer is listed once. But maybe the correct approach is to get all customers, even if they are multiple. But the example in the previous question included multiple customers. So perhaps the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct way is to get all customers, even if they are multiple. However, the example in the previous question included multiple customers. So maybe the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct approach is to get all customers, even if they are multiple. But the example in the previous question included multiple customers. So perhaps the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct approach is to get all customers, even if they are multiple. However, the example in the previous question included multiple customers. So maybe the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct approach is to get all customers, even if they are multiple. But the example in the previous question included multiple customers. So perhaps the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct approach is to get all customers, even if they are multiple. However, the example in the previous question included multiple customers. So maybe the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct approach is to get all customers, even if they are multiple. But the example in the previous question included multiple customers. So perhaps the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct approach is to get all customers, even if they are multiple. However, the example in the previous question included multiple customers. So maybe the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once. But perhaps the correct approach is to get all customers, even if they are multiple. But the example in the previous question included multiple customers. So perhaps the answer is to get all customers, even if they are multiple. But the user's question says \"distinct customer details\", which might mean that each customer is listed once.",
+          "error_message": "near \"for\": syntax error"
+        }
+      ],
+      "empty_output": [
+        {
+          "instance_id": "spider_test_000882",
+          "question": "what is the name and id of every sailor who has a rating greater than 2 and reserved a boat.",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_001097",
+          "question": "What are the names and locations of the universities that did not have any staff participating in any conferences in 2004?",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_000732",
+          "question": "List id of documents that in collection named Best but not in document subset Best for 2000.",
+          "predicted_sql": "",
+          "error_message": null
+        }
+      ],
+      "syntax_error": [
+        {
+          "instance_id": "spider_test_000285",
+          "question": "Give the different payment method codes that customers use.",
+          "predicted_sql": "SELECT payment_method_code, COUNT(*) FROM Customers GROUP BY payment_method_code. But the user's question",
+          "error_message": "near \"the\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000627",
+          "question": "Show different nationalities of customers, along with the number of customers of each nationality.",
+          "predicted_sql": "select Nationality and COUNT(*) from customer. But that would only count customers in the customer table. But the customer_order table has a Customer_ID, which is part of the customer table. So perhaps the answer is",
+          "error_message": "near \"would\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_001203",
+          "question": "What is the title and location of the oldest painting ?",
+          "predicted_sql": "SELECT title, location FROM Paintings ORDER BY year DESC. But the user's schema includes the Sculptures table. So, perhaps the correct query is to join the Sculptures and Paintings tables on their foreign keys. Wait, the user's",
+          "error_message": "near \".\": syntax error"
+        }
+      ]
+    }
+  },
+  {
+    "file": "result_spider_thinking_few_outlines.json",
+    "total": 150,
+    "valid_sql_count": 46,
+    "valid_sql_rate": 30.67,
+    "syntax_invalid_count": 72,
+    "syntax_invalid_rate": 48.0,
+    "invalid_breakdown": {
+      "empty_output": 29,
+      "schema_error": 30,
+      "overgeneration": 30,
+      "other_runtime_error": 2,
+      "syntax_error": 13
+    },
+    "invalid_family_breakdown": {
+      "syntax_invalid": 72,
+      "schema_invalid": 30,
+      "other_invalid": 2
+    },
+    "example_cases": {
+      "empty_output": [
+        {
+          "instance_id": "spider_test_000457",
+          "question": "What are the address details and biographical information of each student?",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_000420",
+          "question": "What is the average age for customers with a membership credit above the average?",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_001729",
+          "question": "What are the codes of boxes for which the value is greater than the value of any box that contains Rocks?",
+          "predicted_sql": "",
+          "error_message": null
+        }
+      ],
+      "schema_error": [
+        {
+          "instance_id": "spider_test_001127",
+          "question": "Count the number of different plane names across all pilots.",
+          "predicted_sql": "SELECT COUNT(DISTINCT plane_name) FROM PilotSkills JOIN Hangar ON PilotSkills.plane_name = Hangar.plane_name",
+          "error_message": "ambiguous column name: plane_name"
+        },
+        {
+          "instance_id": "spider_test_000131",
+          "question": "Find the number of channels that do not run any program.",
+          "predicted_sql": "SELECT COUNT(channel_channel) FROM channel WHERE channel_channel NOT IN (SELECTChannel_IDFROMprogram)",
+          "error_message": "no such column: channel_channel"
+        },
+        {
+          "instance_id": "spider_test_000123",
+          "question": "How many channels have the word 'bbc' in their internet link?",
+          "predicted_sql": "SELECT COUNT(channel_channel) FROM channel WHERE Internet LIKE '%bbc%'",
+          "error_message": "no such column: channel_channel"
+        }
+      ],
+      "overgeneration": [
+        {
+          "instance_id": "spider_test_001004",
+          "question": "How many reference papers does paper with id D12-1027 have?",
+          "predicted_sql": "select the count of citations where the paper_id is D12-1027. But the user's example in the problem shows that the answer uses a JOIN. However, in this case, there's no need for a JOIN because the paper_id is already in the Citation table. So the query is straightforward!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "error_message": "near \"of\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000915",
+          "question": "What is the maximum rating for sailors?",
+          "predicted_sql": "SELECT MAX(rating)!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "error_message": "unrecognized token: \"!\""
+        },
+        {
+          "instance_id": "spider_test_000903",
+          "question": "What are the rating and average age for sailors who reserved red boats for each rating?",
+          "predicted_sql": "SELECT Sailors.rating AS rating_value FROM Sailors JOIN Reserves ON Reserves.sid = Sailors.sid JOIN Boats ON Reserves.bid = Boats.bid WHERE Boats.color = 'red' AND Sailors.rating IS NOT NULL GROUP BY Sailors rating_value ORDER BY Sailors rating_value ASC LIMIT 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000!",
+          "error_message": "near \"rating_value\": syntax error"
+        }
+      ],
+      "other_runtime_error": [
+        {
+          "instance_id": "spider_test_002070",
+          "question": "Show agency ids and details with at least 2 clients.",
+          "predicted_sql": "SELECT Agencies.agency_id, Agencies.agency_details, Clients.client_details FROM Agencies JOIN Clients ON Agencies.agency_id = Clients.agency_id WHERE COUNT(Clients.client_id) >= 2",
+          "error_message": "misuse of aggregate function COUNT()"
+        },
+        {
+          "instance_id": "spider_test_001730",
+          "question": "Find the code and content of all boxes whose value is higher than the value of all boxes with Scissors as content.",
+          "predicted_sql": "SELECT Code AS BoxCode FROM Boxes WHERE Value > (SELECT(MAX(Value))FROMBoxesWHEREContentsILIKESCissors)",
+          "error_message": "misuse of aggregate: MAX()"
+        }
+      ],
+      "syntax_error": [
+        {
+          "instance_id": "spider_test_001732",
+          "question": "Find the total value of boxes stored in the warehouse with the largest capacity.",
+          "predicted_sql": "SELECT SUM(Boxes_Value) FROM Boxes JOIN Warehouses ON Boxes.Warehouse = Warehouses.Code WHERE Warehouses.Capacity = (SELECTMAX(Capacity)FROMWarehouses)",
+          "error_message": "near \"FROMWarehouses\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_001882",
+          "question": "Who sent most number of packages? List client name and number of packages sent by that client.",
+          "predicted_sql": "SELECT Client.Name AS ClientName AND COUNT_PACKAGE AS PackageCount FROM Package JOIN Client ON Package.Sender = Client.AccountNumber JOIN Client ON Package.Recipient = Client.AccountNumber WHERE Package.PackageNumber IS NOT NULL !!",
+          "error_message": "near \"AND\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000285",
+          "question": "Give the different payment method codes that customers use.",
+          "predicted_sql": "SELECT payment_method_code FROM Customers GROUP BY payment_method_code ORDER BY payment_method_code ASC LIMIT 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000!",
+          "error_message": "unrecognized token: \"!\""
+        }
+      ]
+    }
+  },
+  {
+    "file": "result_spider_thinking_few_xgrammar.json",
+    "total": 150,
+    "valid_sql_count": 49,
+    "valid_sql_rate": 32.67,
+    "syntax_invalid_count": 52,
+    "syntax_invalid_rate": 34.67,
+    "invalid_breakdown": {
+      "schema_error": 48,
+      "overgeneration": 11,
+      "syntax_error": 35,
+      "empty_output": 6,
+      "other_runtime_error": 1
+    },
+    "invalid_family_breakdown": {
+      "schema_invalid": 48,
+      "syntax_invalid": 52,
+      "other_invalid": 1
+    },
+    "example_cases": {
+      "schema_error": [
+        {
+          "instance_id": "spider_test_001127",
+          "question": "Count the number of different plane names across all pilots.",
+          "predicted_sql": "SELECT COUNT(*) FROM PilotSkills JOIN Hangar ON pilot_name = plane_name",
+          "error_message": "ambiguous column name: plane_name"
+        },
+        {
+          "instance_id": "spider_test_001004",
+          "question": "How many reference papers does paper with id D12-1027 have?",
+          "predicted_sql": "SELECT COUNT(*) FROM Citation JOIN Paper ON paper_id = 'D12-1027' WHERE paper_id = 'D12-1027'",
+          "error_message": "ambiguous column name: paper_id"
+        },
+        {
+          "instance_id": "spider_test_000131",
+          "question": "Find the number of channels that do not run any program.",
+          "predicted_sql": "SELECT COUNT(*) FROM channel WHERE Channel_ID NOT IN SELECTChannel_IDFROMprogram",
+          "error_message": "no such table: SELECTChannel_IDFROMprogram"
+        }
+      ],
+      "overgeneration": [
+        {
+          "instance_id": "spider_test_000572",
+          "question": "What is the average sale price of books written by George Orwell?",
+          "predicted_sql": "SELECT AVG(Title) FROM Books_Order JOIN Author_Book ON Author IS NULL WHEREAuthor.Name WHERE Author IS NULL AND AND Author IS NULL AND AND Author IS NULL AND AND Author IS NULL AND ORDER BY Author DESC LIMIT 100000",
+          "error_message": "near \"WHEREAuthor\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000420",
+          "question": "What is the average age for customers with a membership credit above the average?",
+          "predicted_sql": "select customers where membership_credit > that average. But the question is about the average age. Wait, no, the question is about the average age for customers with membership credit above the average. So the average age is calculated from the Customers table, but the membership credit is in the Discount table. So perhaps the average age is calculated from the Customers table, but the membership credit is in the Discount table. So the question is a bit confusing. Wait, the original question is: \"What is the average age for customers with a membership credit above the average?\" So the average age is calculated from the Customers table, but the membership credit is in the Discount table. So how to link them? Wait, perhaps the membership credit is in the Discount table, and the customer's age is in the Customers table. So the average age is calculated from the Customers table. But the membership credit is in the Discount table. So the question is a bit confusing. Wait, maybe the user made a mistake in the question. Let me check again. The user's question is: \"What is the average age for customers with a membership credit above the average?\" So the average age is calculated from the Customers table, but the membership credit is in the Discount table. So how to get that? Wait, perhaps the membership credit is in the Discount table, and the customer's age is in the Customers table. So the average age is calculated from the Customers table. But the membership credit is in the Discount table. So the question is a bit confusing. Maybe the user intended to ask for the average membership credit, but wrote \"average age\". But that's not possible. Alternatively, maybe the question is asking for the average age of customers who have a membership credit higher than the average of the membership credit. But that would be the same as the average membership credit. So perhaps the user made a mistake in the question. But given the schema,",
+          "error_message": "near \"average\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000419",
+          "question": "What is the name and age of the customer with the most membership credit?",
+          "predicted_sql": "select the name and age from the Customers table, joining with Renting_history and Discount. But perhaps there's a more efficient way. For example, maybe the discount credit is already in the Customers table. But according to the schema, the Discount table has membership_credit, which is a number. So the correct SQL query would be as above. But let me check again. The schema has Customers with id, name, age, membership_credit. Discount has id, name, membership_credit. Renting_history has customer_id, discount_id, vehicles_id. So the customer's membership credit is stored in the Customers table. But the discount credit is stored in the Discount table. But how do we get the discount credit from the Renting_history? Because each renting history entry has a discount_id, which links to Discount.id. So each entry in Renting_history corresponds to a discount. But",
+          "error_message": "near \"and\": syntax error"
+        }
+      ],
+      "syntax_error": [
+        {
+          "instance_id": "spider_test_001729",
+          "question": "What are the codes of boxes for which the value is greater than the value of any box that contains Rocks?",
+          "predicted_sql": "SELECT Code FROM Boxes WHERE Contents = 'Rocks' AND Value > SELECTMAX.ValueFROMBoxesWHEREContentsLIKE%Rocks% AND Value > SELECTMAX.ValueFROMBoxesWHEREContentsLIKE%Rocks% AND Value > SELECTMAX.ValueFROMBoxesWHEREContentsLIKE%Rocks%",
+          "error_message": "near \"AND\": syntax error"
+        },
+        {
+          "instance_id": "spider_test_000123",
+          "question": "How many channels have the word 'bbc' in their internet link?",
+          "predicted_sql": "SELECT COUNT(*) FROM channel WHERE Internet LIKE '%bbc%’",
+          "error_message": "unrecognized token: \"'%bbc%’\""
+        },
+        {
+          "instance_id": "spider_test_000384",
+          "question": "Find all the details of the customers who have been involved in an interaction with status `` Stuck '' and service and channel detail `` bad '' .",
+          "predicted_sql": "SELECT Customers_and_Services_Details FROM Customers_and_Services JOIN Customer_Interactions ON Customer_Interaction_ID = Customer_Interactions.Customer_ID WHERE Customer_Interaction_ID = 1 AND Status_Code = 'Stuck' AND Services_and_Channels_Details = 'bad' AND Customers_and_Services_Details IS NOT NULL LIMIT LIMIT 100000",
+          "error_message": "near \"LIMIT\": syntax error"
+        }
+      ],
+      "empty_output": [
+        {
+          "instance_id": "spider_test_000882",
+          "question": "what is the name and id of every sailor who has a rating greater than 2 and reserved a boat.",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_001097",
+          "question": "What are the names and locations of the universities that did not have any staff participating in any conferences in 2004?",
+          "predicted_sql": "",
+          "error_message": null
+        },
+        {
+          "instance_id": "spider_test_000732",
+          "question": "List id of documents that in collection named Best but not in document subset Best for 2000.",
+          "predicted_sql": "",
+          "error_message": null
+        }
+      ],
+      "other_runtime_error": [
+        {
+          "instance_id": "spider_test_000859",
+          "question": "What is the name and id of every sailor who reserved one or more boats?",
+          "predicted_sql": "SELECT SUM( * ) FROM Sailors JOIN Reserves ON sid = Reserves.sid JOIN Boats ON bid = Reserves.bid ORDER BY sid ASC LIMIT 100000",
+          "error_message": "wrong number of arguments to function SUM()"
+        }
+      ]
+    }
+  }
+]
